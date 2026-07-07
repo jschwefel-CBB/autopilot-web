@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.2",
+  "name": "web-capabilities",
+  "target": {},
+  "defaults": { "timeoutMs": 5000, "retryIntervalMs": 100 },
+  "steps": [
+    { "id": "launch", "level": "happyPath", "action": "launch" },
+
+    { "id": "wait-name", "level": "happyPath", "action": "waitFor",
+      "target": { "identifier": "nameField" }, "args": { "present": true } },
+
+    { "id": "type-name", "level": "happyPath", "action": "type",
+      "target": { "identifier": "nameField" },
+      "args": { "text": "Ada", "clear": true } },
+
+    { "id": "assert-status-by-id", "level": "happyPath", "action": "assert",
+      "target": { "identifier": "statusLabel" },
+      "assert": { "property": "value", "op": "contains", "expected": "Ada" } },
+
+    { "id": "assert-status-by-role", "level": "integrationSuite", "action": "assert",
+      "target": { "role": "status" },
+      "assert": { "property": "value", "op": "contains", "expected": "Ada" } },
+
+    { "id": "click-greet-by-role", "level": "happyPath", "action": "click",
+      "target": { "role": "button", "title": "Greet" } },
+
+    { "id": "assert-greeted", "level": "happyPath", "action": "assert",
+      "target": { "identifier": "statusLabel" },
+      "assert": { "property": "value", "op": "equals", "expected": "status: greeted" } },
+
+    { "id": "type-search", "level": "integrationSuite", "action": "type",
+      "target": { "identifier": "searchField" },
+      "args": { "text": "Item 1" } },
+
+    { "id": "assert-filtered-count", "level": "integrationSuite", "action": "assert",
+      "target": { "role": "listitem" },
+      "assert": { "property": "count", "op": "greaterThan", "expected": "0" } },
+
+    { "id": "check-agree", "level": "happyPath", "action": "click",
+      "target": { "identifier": "agree" } },
+
+    { "id": "assert-agree-marked", "level": "integrationSuite", "action": "assert",
+      "target": { "identifier": "agree" },
+      "assert": { "property": "marked", "op": "equals", "expected": "true" } },
+
+    { "id": "assert-greet-enabled", "level": "integrationSuite", "action": "assert",
+      "target": { "identifier": "greetButton" },
+      "assert": { "property": "enabled", "op": "equals", "expected": "true" } },
+
+    { "id": "menu-skips", "level": "tryToBreakIt", "action": "menu",
+      "args": { "menuPath": ["File", "Nope"] } },
+
+    { "id": "exec-skips", "level": "tryToBreakIt", "action": "exec",
+      "args": { "command": "true" } },
+
+    { "id": "pace", "level": "happyPath", "action": "pace",
+      "args": { "typeMsPerChar": 30, "stepDelayMs": 150 } },
+
+    { "id": "caption-demo", "level": "happyPath", "action": "caption",
+      "args": { "text": "Demo overlay", "position": "bottom", "holdMs": 500 } },
+
+    { "id": "highlight-demo", "level": "happyPath", "action": "highlight",
+      "target": { "identifier": "nameField" }, "args": { "holdMs": 500 } }
+  ]
+}

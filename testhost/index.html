@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AutoPilot Web TestHost</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 24px; max-width: 720px; }
+    h1 { font-size: 20px; }
+    .row { margin: 14px 0; }
+    label { display: block; font-size: 13px; color: #555; margin-bottom: 4px; }
+    input[type="text"], input[type="search"] { width: 320px; padding: 8px; font-size: 15px; }
+    #status { font-weight: 600; min-height: 1.2em; }
+    #results { border: 1px solid #ccc; height: 140px; overflow-y: auto; width: 320px; padding: 4px; }
+    .result { padding: 6px 4px; border-bottom: 1px solid #eee; }
+    button { padding: 8px 14px; font-size: 15px; }
+    #clicks { color: #06c; }
+  </style>
+</head>
+<body>
+  <!--
+    Web TestHost for AutoPilot. Mirrors the native TestHostApp surface so the same
+    kinds of plans run against a browser. Elements carry BOTH a stable id (for the
+    selector.identifier -> [id] mapping) AND a proper role/accessible name (for the
+    selector role+title -> getByRole mapping) so both paths are exercised.
+  -->
+  <h1>AutoPilot Web TestHost</h1>
+
+  <div class="row">
+    <label for="nameField">Name</label>
+    <!-- Typing here echoes into #status, like the native nameField -> statusLabel. -->
+    <input type="text" id="nameField" aria-label="Name" />
+  </div>
+
+  <div class="row">
+    <label>Status</label>
+    <!-- role="status" + id. Its text reflects the last name typed. -->
+    <div id="statusLabel" role="status">status: (none)</div>
+  </div>
+
+  <div class="row">
+    <!-- A button with an accessible name "Greet" (getByRole('button',{name:'Greet'})). -->
+    <button id="greetButton" type="button">Greet</button>
+    <span id="clicks" role="note" aria-label="Clicks">clicks: 0</span>
+  </div>
+
+  <div class="row">
+    <label for="searchField">Search</label>
+    <input type="search" id="searchField" aria-label="Search" placeholder="type to filter" />
+  </div>
+
+  <div class="row">
+    <label>Results</label>
+    <!-- A scrollable list; used to exercise scroll + count asserts. -->
+    <div id="results" role="list" aria-label="Results"></div>
+  </div>
+
+  <div class="row">
+    <label><input type="checkbox" id="agree" aria-label="Agree" /> Agree to terms</label>
+    <div id="agreeState" role="status">agree: false</div>
+  </div>
+
+  <script>
+    const nameField = document.getElementById('nameField');
+    const statusLabel = document.getElementById('statusLabel');
+    nameField.addEventListener('input', () => {
+      const v = nameField.value;
+      statusLabel.textContent = v ? ('status: ' + v) : 'status: (none)';
+    });
+
+    let clicks = 0;
+    const clicksEl = document.getElementById('clicks');
+    document.getElementById('greetButton').addEventListener('click', () => {
+      clicks += 1;
+      clicksEl.textContent = 'clicks: ' + clicks;
+      statusLabel.textContent = 'status: greeted';
+    });
+
+    // Seed the results list, filtered by the search box.
+    const ALL = Array.from({ length: 12 }, (_, i) => 'Item ' + (i + 1));
+    const results = document.getElementById('results');
+    function renderResults(filter) {
+      const f = (filter || '').toLowerCase();
+      results.innerHTML = '';
+      for (const item of ALL) {
+        if (!f || item.toLowerCase().includes(f)) {
+          const el = document.createElement('div');
+          el.className = 'result';
+          el.setAttribute('role', 'listitem');
+          el.textContent = item;
+          results.appendChild(el);
+        }
+      }
+    }
+    renderResults('');
+    document.getElementById('searchField').addEventListener('input', (e) => {
+      renderResults(e.target.value);
+    });
+
+    const agree = document.getElementById('agree');
+    const agreeState = document.getElementById('agreeState');
+    agree.addEventListener('change', () => {
+      agreeState.textContent = 'agree: ' + agree.checked;
+    });
+  </script>
+</body>
+</html>
