@@ -1,16 +1,24 @@
 {
   "name": "autopilot-web",
-  "version": "0.0.0",
+  "version": "3.5.0",
   "description": "Web backend for AutoPilot — runs the same declarative JSON plans against a browser via Playwright. A test runner AND a demo/screencast driver.",
   "type": "module",
   "bin": {
-    "autopilot-web": "dist/index.js"
+    "autopilot-web": "dist/src/index.js"
   },
+  "files": [
+    "dist/src",
+    "testhost",
+    "plans",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "run-plan": "npm run build && node dist/index.js",
+    "run-plan": "npm run build && node dist/src/index.js",
     "test": "npm run build && node --test dist/test/*.test.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
   },
   "engines": {
     "node": ">=18"
@@ -22,6 +30,14 @@
     "@types/node": "^22.0.0",
     "typescript": "^5.6.0"
   },
-  "license": "UNLICENSED",
-  "private": true
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jschwefel-CBB/autopilot-web.git"
+  },
+  "homepage": "https://github.com/jschwefel-CBB/autopilot-web#readme",
+  "bugs": {
+    "url": "https://github.com/jschwefel-CBB/autopilot-web/issues"
+  },
+  "author": "Jason M. Schwefel",
+  "license": "MIT"
 }
