@@ -1,6 +1,6 @@
 # autopilot-web
 
-The **web backend** for [AutoPilot](https://github.com/jschwefel-CBB/autopilot-core) —
+The **web backend** for [AutoPilot](https://github.com/TestingAutoPilot/autopilot-core) —
 runs the same declarative JSON test plans against a **browser**, via
 [Playwright](https://playwright.dev). It is a first-class **test backend** (headless,
 for CI parity, like the macOS/iOS/Android backends) *and* a **demo/screencast driver**
